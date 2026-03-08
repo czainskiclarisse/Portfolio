@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clarisse Czainski — Marketing Digital & IA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:       #E8A0A8;
+      --rose-dark:  #C47080;
+      --rose-pale:  #F5DDE0;
+      --rose-bg:    #FBF0F1;
+      --bordeaux:   #5C1F2A;
+      --sand:       #F7EDE2;
+      --warm-white: #FEFAF8;
+      --ink:        #2A1A1D;
+      --muted:      #9A7A80;
+      --font-disp:  'Playfair Display', serif;
+      --font-body:  'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--warm-white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CURSOR */
+    #cur { width:10px; height:10px; background:var(--rose-dark); border-radius:50%; position:fixed; top:0;left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .1s; }
+    #cur-ring { width:38px; height:38px; border:1.5px solid var(--rose); border-radius:50%; position:fixed; top:0;left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .25s ease; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 22px 64px;
+      background: rgba(254,250,248,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232,160,168,0.2);
+    }
+    .nav-logo {
+      font-family: var(--font-disp);
+      font-size: 1.15rem; font-style:italic;
+      color: var(--bordeaux); text-decoration:none;
+    }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a {
+      font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+      color: var(--muted); text-decoration:none; transition:color .3s;
+    }
+    .nav-links a:hover { color: var(--bordeaux); }
+    .nav-cta {
+      padding: 10px 26px;
+      background: var(--bordeaux);
+      color: white; font-size:.72rem;
+      letter-spacing:.14em; text-transform:uppercase;
+      text-decoration:none; transition:background .3s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--rose-dark); transform:translateY(-1px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      padding: 0 64px;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:'';
+      position:absolute; right:-200px; top:-200px;
+      width:700px; height:700px; border-radius:50%;
+      background: radial-gradient(circle, rgba(232,160,168,0.18) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .hero::after {
+      content:'';
+      position:absolute; left:-100px; bottom:-100px;
+      width:400px; height:400px; border-radius:50%;
+      background: radial-gradient(circle, rgba(247,237,226,0.6) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .hero-left { padding-top:100px; position:relative; z-index:1; }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:.68rem; letter-spacing:.22em; text-transform:uppercase;
+      color: var(--rose-dark); margin-bottom:28px;
+      opacity:0; animation: fadeUp .7s .3s forwards;
+    }
+    .hero-tag::before { content:''; width:28px; height:1px; background:var(--rose); }
+    h1 {
+      font-family: var(--font-disp);
+      font-size: clamp(3rem,5.5vw,5rem);
+      font-weight:700; line-height:1.08;
+      color: var(--bordeaux);
+      opacity:0; animation: fadeUp .8s .5s forwards;
+    }
+    h1 em { font-style:italic; color:var(--rose-dark); font-weight:400; }
+    .hero-sub {
+      margin-top:20px;
+      font-size:.95rem; line-height:1.75;
+      color: var(--muted); max-width:440px;
+      opacity:0; animation: fadeUp .8s .7s forwards;
+    }
+    .hero-pills {
+      margin-top:24px; display:flex; flex-wrap:wrap; gap:8px;
+      opacity:0; animation: fadeUp .8s .85s forwards;
+    }
+    .pill {
+      padding:6px 16px; border-radius:999px;
+      background: var(--rose-pale);
+      font-size:.7rem; letter-spacing:.1em;
+      color: var(--bordeaux); text-transform:uppercase;
+    }
+    .hero-btns {
+      margin-top:40px; display:flex; gap:16px; align-items:center;
+      opacity:0; animation: fadeUp .8s 1s forwards;
+    }
+    .btn-rose {
+      padding:14px 34px; background:var(--rose-dark);
+      color:white; font-size:.72rem; letter-spacing:.14em;
+      text-transform:uppercase; text-decoration:none;
+      transition:background .3s, transform .2s; display:inline-block;
+      border-radius:2px;
+    }
+    .btn-rose:hover { background:var(--bordeaux); transform:translateY(-2px); }
+    .btn-ghost {
+      font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--muted); text-decoration:none;
+      display:flex; align-items:center; gap:8px;
+      transition:color .3s, gap .3s;
+    }
+    .btn-ghost:hover { color:var(--bordeaux); gap:14px; }
+    .btn-ghost::after { content:'→'; font-size:1rem; }
+
+    .hero-right {
+      padding-top:100px; display:flex; justify-content:center;
+      align-items:center; position:relative;
+    }
+    .photo-frame {
+      width:340px; height:420px;
+      background: var(--rose-pale);
+      position:relative; overflow:hidden;
+      border-radius:4px;
+      opacity:0; animation: fadeIn 1.2s .6s forwards;
+      box-shadow: 24px 24px 0 var(--rose-pale), 24px 24px 0 1px var(--rose);
+    }
+    .photo-frame img {
+      width:100%; height:100%; object-fit:cover; object-position:top center;
+      display:block;
+    }
+    .photo-badge {
+      position:absolute; bottom:-20px; right:-20px;
+      background:var(--bordeaux); color:white;
+      padding:16px 22px; font-size:.68rem;
+      letter-spacing:.12em; text-transform:uppercase;
+      line-height:1.5;
+    }
+    .photo-badge strong { display:block; font-family:var(--font-disp); font-size:1.5rem; font-style:italic; letter-spacing:0; }
+
+    .hero-langs {
+      position:absolute; top:130px; left:-30px;
+      background:white; border:1px solid var(--rose-pale);
+      padding:16px 20px; font-size:.7rem;
+      opacity:0; animation: fadeUp .8s 1.2s forwards;
+      box-shadow: 0 8px 30px rgba(92,31,42,0.08);
+    }
+    .hero-langs .lang-title {
+      font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--rose-dark); margin-bottom:10px;
+    }
+    .lang-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .lang-flag { font-size:1rem; }
+    .lang-name { font-size:.72rem; color:var(--ink); }
+    .lang-level {
+      font-size:.6rem; color:var(--muted);
+      background:var(--rose-pale); padding:2px 8px; border-radius:99px;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding:110px 64px; }
+    .sec-label {
+      font-size:.65rem; letter-spacing:.25em; text-transform:uppercase;
+      color:var(--rose-dark); margin-bottom:12px;
+    }
+    h2 {
+      font-family:var(--font-disp);
+      font-size:clamp(2rem,3.5vw,3rem);
+      font-weight:700; line-height:1.1;
+      color:var(--bordeaux);
+    }
+    h2 em { font-style:italic; font-weight:400; color:var(--rose-dark); }
+    .sec-header {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      margin-bottom:64px; padding-bottom:28px;
+      border-bottom:1px solid var(--rose-pale);
+    }
+
+    /* ===== PROJETS ===== */
+    #projets { background:var(--warm-white); }
+    .proj-grid {
+      display:grid;
+      grid-template-columns: repeat(12,1fr);
+      gap:20px;
+    }
+    .proj-card {
+      background:white;
+      border:1px solid var(--rose-pale);
+      overflow:hidden; position:relative;
+      cursor:none; transition:transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s;
+    }
+    .proj-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(92,31,42,0.1); }
+    .proj-card:hover .proj-overlay { opacity:1; }
+    .proj-card:hover .proj-img { transform:scale(1.04); }
+
+    .proj-card.c7 { grid-column:span 7; }
+    .proj-card.c5 { grid-column:span 5; }
+    .proj-card.c12 { grid-column:span 12; display:grid; grid-template-columns:1fr 1fr; }
+    .proj-card.c4 { grid-column:span 4; }
+
+    .proj-thumb {
+      height:260px; overflow:hidden; position:relative;
+      background: var(--rose-pale);
+    }
+    .proj-card.c12 .proj-thumb { height:auto; min-height:280px; }
+    .proj-img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+      display:flex; align-items:center; justify-content:center;
+      font-size:5rem;
+    }
+    .proj-overlay {
+      position:absolute; inset:0;
+      background:rgba(92,31,42,.6);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; transition:opacity .3s;
+    }
+    .proj-overlay span {
+      color:white; font-size:.68rem; letter-spacing:.2em;
+      text-transform:uppercase; border-bottom:1px solid var(--rose);
+      padding-bottom:3px;
+    }
+    .proj-body { padding:24px 28px; }
+    .proj-tag {
+      font-size:.62rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--rose-dark); margin-bottom:6px;
+    }
+    .proj-title {
+      font-family:var(--font-disp); font-size:1.2rem; font-weight:700;
+      color:var(--bordeaux); margin-bottom:8px; line-height:1.25;
+    }
+    .proj-desc {
+      font-size:.82rem; color:var(--muted); line-height:1.7;
+    }
+    .proj-chips {
+      margin-top:14px; display:flex; flex-wrap:wrap; gap:6px;
+    }
+    .proj-chip {
+      font-size:.6rem; letter-spacing:.1em; text-transform:uppercase;
+      padding:3px 10px; background:var(--rose-pale);
+      color:var(--bordeaux); border-radius:2px;
+    }
+
+    /* IMAGE MOCKUP pour Santelle */
+    .santelle-mockup {
+      width:100%; height:100%;
+      background: linear-gradient(135deg, #e8c5ca 0%, #f5dde0 100%);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:10px;
+      padding:20px;
+    }
+    .santelle-mockup .mock-title {
+      font-family:var(--font-disp); font-size:1.1rem; font-weight:700;
+      color:var(--bordeaux); text-align:center;
+    }
+    .santelle-mockup .mock-sub {
+      font-size:.68rem; color:var(--rose-dark); letter-spacing:.1em;
+    }
+
+    /* ===== VOYAGE ===== */
+    #voyage { background: var(--sand); }
+    .voyage-intro {
+      font-size:.95rem; color:var(--muted); max-width:520px; line-height:1.8;
+      margin-bottom:0;
+    }
+    .voyage-grid {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:16px; margin-top:0;
+    }
+    .voyage-card {
+      aspect-ratio:4/5; overflow:hidden; position:relative;
+      border-radius:4px; cursor:none;
+      background: var(--rose-pale);
+      transition:transform .4s;
+    }
+    .voyage-card:hover { transform:scale(1.02); }
+    .voyage-card:hover .voyage-overlay { opacity:1; }
+    .voyage-emoji {
+      width:100%; height:100%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:4rem;
+    }
+    .voyage-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(92,31,42,.7) 0%, transparent 50%);
+      opacity:0; transition:opacity .4s;
+      display:flex; align-items:flex-end; padding:20px;
+    }
+    .voyage-overlay.always { opacity:1; }
+    .voyage-label {
+      color:white; font-family:var(--font-disp);
+      font-size:1rem; font-style:italic;
+    }
+    .voyage-note {
+      margin-top:40px; padding:28px 32px;
+      background:white; border-left:3px solid var(--rose);
+      font-family:var(--font-disp); font-size:1.05rem; font-style:italic;
+      color:var(--bordeaux); line-height:1.6;
+    }
+    .voyage-note span {
+      display:block; margin-top:10px;
+      font-family:var(--font-body); font-style:normal;
+      font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--rose-dark);
+    }
+    .reel-placeholder {
+      margin-top:40px; padding:32px;
+      border:1.5px dashed var(--rose);
+      background:white; text-align:center;
+      border-radius:4px;
+    }
+    .reel-placeholder .reel-icon { font-size:2.5rem; margin-bottom:10px; }
+    .reel-placeholder p {
+      font-size:.82rem; color:var(--muted); line-height:1.6;
+    }
+    .reel-placeholder strong { color:var(--bordeaux); }
+
+    /* ===== PARCOURS (dark) ===== */
+    #parcours { background:var(--bordeaux); }
+    #parcours h2, #parcours .sec-label { color:white; }
+    #parcours .sec-label { color:var(--rose); }
+    #parcours .sec-header { border-color:rgba(255,255,255,.1); }
+
+    .parcours-cols {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px;
+    }
+
+    /* Timeline */
+    .tl-head {
+      font-size:.63rem; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--rose); margin-bottom:40px;
+    }
+    .tl { position:relative; }
+    .tl-line {
+      position:absolute; left:72px; top:20px; bottom:0;
+      width:1px; background:rgba(232,160,168,.2);
+    }
+    .tl-item {
+      display:grid; grid-template-columns:72px 1fr;
+      gap:20px; margin-bottom:36px; position:relative;
+      opacity:0; transform:translateX(-16px);
+      transition:all .5s;
+    }
+    .tl-item.vis { opacity:1; transform:translateX(0); }
+    .tl-dot {
+      position:absolute; left:67px; top:5px;
+      width:10px; height:10px; border-radius:50%;
+      border:1.5px solid var(--rose); background:var(--bordeaux);
+    }
+    .tl-year { font-size:.72rem; color:var(--rose); padding-top:2px; }
+    .tl-role {
+      font-family:var(--font-disp); font-size:1rem;
+      color:white; margin-bottom:3px;
+    }
+    .tl-company {
+      font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+      color:rgba(255,255,255,.4); margin-bottom:8px;
+    }
+    .tl-text { font-size:.8rem; color:rgba(255,255,255,.55); line-height:1.65; }
+
+    /* Skills */
+    .sk-head {
+      font-size:.63rem; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--rose); margin-bottom:40px;
+    }
+    .sk-group { margin-bottom:32px; }
+    .sk-group-name {
+      font-family:var(--font-disp); color:white;
+      font-size:.95rem; margin-bottom:14px;
+    }
+    .sk-item {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:10px;
+    }
+    .sk-name { font-size:.78rem; color:rgba(255,255,255,.55); }
+    .sk-bar { width:150px; height:2px; background:rgba(255,255,255,.1); }
+    .sk-fill { height:100%; background:var(--rose); width:0; transition:width 1.1s cubic-bezier(.25,.46,.45,.94); }
+    .sk-item.vis .sk-fill { width:var(--w); }
+
+    .tools-row {
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:32px;
+    }
+    .tool-badge {
+      padding:8px 18px; border:1px solid rgba(232,160,168,.3);
+      font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--rose);
+    }
+
+    /* ===== LANGUES STRIP ===== */
+    .langs-strip {
+      background: var(--rose-pale);
+      padding:48px 64px;
+      display:flex; justify-content:center; gap:60px;
+    }
+    .lang-item { text-align:center; }
+    .lang-flag-big { font-size:2.2rem; margin-bottom:8px; }
+    .lang-n { font-family:var(--font-disp); font-size:1rem; color:var(--bordeaux); }
+    .lang-l {
+      font-size:.65rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--rose-dark); margin-top:4px;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background:var(--warm-white); text-align:center; }
+    .contact-wrap { max-width:560px; margin:0 auto; }
+    .contact-email {
+      font-family:var(--font-disp); font-style:italic;
+      font-size:clamp(1.6rem,4vw,3rem); color:var(--bordeaux);
+      text-decoration:none; border-bottom:2px solid var(--rose);
+      transition:color .3s; display:inline-block; padding-bottom:4px;
+    }
+    .contact-email:hover { color:var(--rose-dark); }
+    .contact-phone {
+      display:block; margin-top:12px; font-size:.9rem;
+      color:var(--muted); text-decoration:none;
+    }
+    .contact-location {
+      margin-top:8px; font-size:.78rem; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--rose-dark);
+    }
+    .socials {
+      margin-top:48px; display:flex; justify-content:center; gap:28px;
+    }
+    .socials a {
+      font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--muted); text-decoration:none; transition:color .3s;
+    }
+    .socials a:hover { color:var(--bordeaux); }
+    .avail-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      margin-top:32px; padding:10px 22px;
+      background:var(--rose-pale); border-radius:999px;
+      font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--bordeaux);
+    }
+    .avail-dot { width:7px; height:7px; border-radius:50%; background:#5cb85c; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding:28px 64px;
+      border-top:1px solid var(--rose-pale);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .ft-copy { font-size:.68rem; color:var(--muted); }
+    .ft-top {
+      font-size:.68rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--muted); text-decoration:none; transition:color .3s;
+    }
+    .ft-top:hover { color:var(--bordeaux); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; } to { opacity:1; }
+    }
+    .reveal {
+      opacity:0; transform:translateY(28px);
+      transition:all .7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal.vis { opacity:1; transform:translateY(0); }
+
+    /* ===== REEL ITEMS ===== */
+    .reel-item { border-radius:4px; overflow:hidden; border:1px solid var(--rose-pale); }
+    .reel-dest-badge {
+      padding:10px 16px; color:white;
+      font-size:.72rem; letter-spacing:.1em; font-weight:500;
+    }
+    .reel-video-wrap { background:#f5f5f5; }
+    .reel-play-btn {
+      display:flex; align-items:center; gap:14px;
+      padding:16px 20px; cursor:pointer;
+      transition:background .2s;
+    }
+    .reel-play-btn:hover { background:#ece8e4; }
+    .play-icon {
+      width:36px; height:36px; border-radius:50%;
+      background:var(--bordeaux); color:white;
+      display:flex; align-items:center; justify-content:center;
+      font-size:.9rem; flex-shrink:0;
+    }
+    .play-label { font-size:.78rem; color:var(--ink); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position:fixed; inset:0; z-index:1000;
+      background:rgba(26,10,13,.85);
+      backdrop-filter:blur(8px);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+      transition:opacity .35s;
+    }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal-box {
+      width:min(520px,92vw);
+      background:var(--warm-white);
+      border-radius:4px; overflow:hidden;
+      position:relative;
+      transform:translateY(30px) scale(.97);
+      transition:transform .35s cubic-bezier(.25,.46,.45,.94);
+    }
+    .modal-overlay.open .modal-box { transform:translateY(0) scale(1); }
+    .modal-close {
+      position:absolute; top:14px; right:16px; z-index:10;
+      background:var(--bordeaux); color:white;
+      border:none; width:32px; height:32px; border-radius:50%;
+      font-size:1rem; cursor:pointer; display:flex;
+      align-items:center; justify-content:center;
+      transition:background .2s;
+    }
+    .modal-close:hover { background:var(--rose-dark); }
+
+    /* Carrousel */
+    .carousel { position:relative; overflow:hidden; background:var(--rose-pale); }
+    .carousel-track {
+      display:flex; transition:transform .4s cubic-bezier(.25,.46,.45,.94);
+    }
+    .carousel-slide {
+      min-width:100%; position:relative;
+    }
+    .carousel-slide img {
+      width:100%; display:block; max-height:580px; object-fit:contain;
+    }
+    .carousel-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(92,31,42,.7); color:white; border:none;
+      width:38px; height:38px; border-radius:50%; font-size:1.1rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:background .2s; z-index:5;
+    }
+    .carousel-btn:hover { background:var(--bordeaux); }
+    .carousel-btn.prev { left:12px; }
+    .carousel-btn.next { right:12px; }
+    .carousel-dots {
+      display:flex; justify-content:center; gap:7px;
+      padding:14px 0 10px;
+      background:var(--warm-white);
+    }
+    .carousel-dot {
+      width:7px; height:7px; border-radius:50%;
+      background:var(--rose-pale); border:1.5px solid var(--rose);
+      cursor:pointer; transition:background .2s;
+    }
+    .carousel-dot.active { background:var(--rose-dark); border-color:var(--rose-dark); }
+    .modal-footer {
+      padding:18px 24px 22px;
+      background:var(--warm-white);
+      border-top:1px solid var(--rose-pale);
+    }
+    .modal-title {
+      font-family:var(--font-disp); font-size:1rem; font-weight:700;
+      color:var(--bordeaux); margin-bottom:4px;
+    }
+    .modal-sub { font-size:.75rem; color:var(--muted); line-height:1.5; }
+    .modal-counter {
+      font-size:.65rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--rose-dark); margin-top:8px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px){
+      nav { padding:20px 24px; }
+      .nav-links, .nav-cta { display:none; }
+      .hero { grid-template-columns:1fr; padding:0 24px; padding-top:90px; }
+      .hero-right { display:none; }
+      section { padding:80px 24px; }
+      .proj-card.c7,.proj-card.c5,.proj-card.c4 { grid-column:span 12; }
+      .proj-card.c12 { grid-column:span 12; grid-template-columns:1fr; }
+      .voyage-grid { grid-template-columns:1fr 1fr; }
+      .parcours-cols { grid-template-columns:1fr; gap:50px; }
+      .langs-strip { flex-wrap:wrap; gap:32px; padding:40px 24px; }
+      footer { padding:24px; flex-direction:column; gap:12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Clarisse Czainski</a>
+  <ul class="nav-links">
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:czainskiclarisse@gmail.com" class="nav-cta">Me contacter</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Marketing Digital · IA · Communication</div>
+    <h1>Clarisse<br><em>Czainski</em></h1>
+    <p class="hero-sub">
+      Spécialiste en Marketing Digital, Intelligence Artificielle et Enseignement. Je crée du contenu qui connecte, des stratégies qui convertissent — en français, anglais ou espagnol.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">🌸 Social Media</span>
+      <span class="pill">✦ Stratégie digitale</span>
+      <span class="pill">🤖 IA & Automatisation</span>
+      <span class="pill">✈️ Contenu voyage</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projets" class="btn-rose">Voir mes projets</a>
+      <a href="#parcours" class="btn-ghost">Mon parcours</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-langs">
+      <div class="lang-title">Langues</div>
+      <div class="lang-row"><span class="lang-flag">🇫🇷</span><span class="lang-name">Français</span><span class="lang-level">C2</span></div>
+      <div class="lang-row"><span class="lang-flag">🇬🇧</span><span class="lang-name">Anglais</span><span class="lang-level">C1</span></div>
+      <div class="lang-row"><span class="lang-flag">🇪🇸</span><span class="lang-name">Espagnol</span><span class="lang-level">C1</span></div>
+      <div class="lang-row"><span class="lang-flag">🇮🇹</span><span class="lang-name">Italien</span><span class="lang-level">A2</span></div>
+    </div>
+    <div class="photo-frame" id="hero-photo-frame">
+      <img src="https://drive.google.com/thumbnail?id=1z7uku7AJC8eoGAeaD3HdVk8cQT62gXAc&sz=w800" onerror="this.src='https://lh3.googleusercontent.com/d/1z7uku7AJC8eoGAeaD3HdVk8cQT62gXAc'" alt="Clarisse Czainski" style="width:100%;height:100%;object-fit:cover;object-position:top center;"
+        onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#F5DDE0,#E8C5CA)';this.insertAdjacentHTML('afterend','<div style=width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Playfair Display,serif;font-size:5rem;color:#C47080;position:absolute;inset:0>CC</div>')"/>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-label">Sélection de créations</div>
+      <h2>Mes <em>projets</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Travailler ensemble</a>
+  </div>
+
+  <div class="proj-grid">
+
+    <!-- Santelle — grand -->
+    <div class="proj-card c7 reveal" onclick="openModal()" style="cursor:none;">
+      <div class="proj-thumb">
+        <div class="proj-img santelle-mockup">
+          <div style="font-size:3.5rem">🌸</div>
+          <div class="mock-title">Santelle</div>
+          <div class="mock-sub">Santé féminine · Contenu éducatif</div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <span style="background:#C47080;color:white;padding:3px 10px;font-size:.6rem;border-radius:2px">Instagram</span>
+            <span style="background:#5C1F2A;color:white;padding:3px 10px;font-size:.6rem;border-radius:2px">Carrousel</span>
+          </div>
+        </div>
+        <div class="proj-overlay"><span>Voir le carrousel ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Social Media · Santé féminine</div>
+        <div class="proj-title">Campagne éducative Santelle — Flore vaginale</div>
+        <div class="proj-desc">Création d'une série de carrousels Instagram éducatifs sur la santé féminine : storytelling visuel, copywriting pédagogique, identité graphique cohérente rose & bordeaux.</div>
+        <div class="proj-chips">
+          <span class="proj-chip">Copywriting</span>
+          <span class="proj-chip">Design Canva</span>
+          <span class="proj-chip">Instagram</span>
+          <span class="proj-chip">Santé</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- MODAL CARROUSEL SANTELLE -->
+  <div class="modal-overlay" id="santelle-modal" onclick="handleModalClick(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div style="text-align:center;margin-bottom:18px;">
+        <a href="https://www.canva.com/design/DAHAkc4COOo/4sEFd8OaLcfOuH51k64MjA/view?utm_content=DAHAkc4COOo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener"
+          style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:#7c3aed;color:white;text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:3px;font-family:var(--font-body);">
+          🎨 Voir le carrousel complet sur Canva
+        </a>
+      </div>
+      <div class="carousel">
+        <div class="carousel-track" id="carousel-track">
+          <div class="carousel-slide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNDAwIDUwMCI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNFOEI4QzAiLz4KICA8dGV4dCB4PSIyMDAiIHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZpbGw9IiM1QzFGMkEiPkNvbXByZW5kcmU8L3RleHQ+CiAgPHRleHQgeD0iMjAwIiB5PSIxMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZmlsbD0id2hpdGUiPnRhIGZsb3JlIHZhZ2luYWxlPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPkxhIGZsb3JlIHZhZ2luYWxlIGMnZXN0IHF1b2kgPzwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIyMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIyNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj5DJ2VzdCBsJ8OpcXVpbGlicmUgaW52aXNpYmxlIHF1aTwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIyODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj5wcm90w6hnZSB0b24gaW50aW1pdMOpLjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzNDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+4pyoICBCaWVuZmFpdHMgOjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNiIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzOTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj7inJMgIFByb3TDqWdlciBkZXMgaW5mZWN0aW9uczwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSI0MjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj7inJMgIExpbWl0ZXIgbGVzIG9kZXVycyBmb3J0ZXM8L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iNDU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+4pyTICDDiXZpdGVyIGxlcyBpbmNvbmZvcnRzIGV0IGlycml0YXRpb25zPC90ZXh0PgoKICA8dGV4dCB4PSIyMDAiIHk9IjQ5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZmlsbD0iIzdhM2E0MCI+U0FOVEVMTEU8L3RleHQ+Cjwvc3ZnPg==" alt="Slide 1 — Comprendre ta flore vaginale"/></div>
+          <div class="carousel-slide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNDAwIDUwMCI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNEREE4QjUiLz4KICA8dGV4dCB4PSIyMDAiIHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZpbGw9IiM1QzFGMkEiPkNlIHF1aSBsYTwvdGV4dD4KICA8dGV4dCB4PSIyMDAiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmaWxsPSJ3aGl0ZSI+ZMOpc8OpcXVpbGlicmUuLi48L3RleHQ+CiAgPHRleHQgeD0iMjAwIiB5PSIyMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj48L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+8J+noCAgU3RyZXNzPC90ZXh0Pgo8dGV4dCB4PSIyMDAiIHk9IjI2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIyOTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj7wn5KKICBBbnRpYmlvdGlxdWVzPC90ZXh0Pgo8dGV4dCB4PSIyMDAiIHk9IjMyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj7wn6e8ICBQcm9kdWl0cyBpbnRpbWVzIGFncmVzc2lmczwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj48L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iNDE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+8J+RmSAgU291cy12w6p0ZW1lbnRzIHN5bnRow6l0aXF1ZXM8L3RleHQ+CgogIDx0ZXh0IHg9IjIwMCIgeT0iNDkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iNCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmaWxsPSIjN2EzYTQwIj5TQU5URUxMRTwvdGV4dD4KPC9zdmc+" alt="Slide 2 — Ce qui la déséquilibre"/></div>
+          <div class="carousel-slide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNDAwIDUwMCI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNFMkIwQkMiLz4KICA8dGV4dCB4PSIyMDAiIHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZpbGw9IiM1QzFGMkEiPk5vdHJlIHNvbHV0aW9uPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZpbGw9IndoaXRlIj5TYW50ZWxsZSA6PC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+PC90ZXh0Pgo8dGV4dCB4PSIyMDAiIHk9IjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPlVuIHRlc3Qgc2ltcGxlIHBvdXI8L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+Y29tcHJlbmRyZSBjZSBxdWkgc2UgcGFzc2UuPC90ZXh0Pgo8dGV4dCB4PSIyMDAiIHk9IjI5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+8J+TpiAgS2l0IGF1dG8tdGVzdCDDoCBkb21pY2lsZTwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj48L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMzg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+4oaSIFLDqXN1bHRhdHMgY2xhaXJzIGVuIDEwIG1pbjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSI0MTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj5kZXB1aXMgY2hleiB0b2kgYXZlYyBsJ2FwcGxpPC90ZXh0PgoKICA8dGV4dCB4PSIyMDAiIHk9IjQ5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZmlsbD0iIzdhM2E0MCI+U0FOVEVMTEU8L3RleHQ+Cjwvc3ZnPg==" alt="Slide 3 — Notre solution Santelle"/></div>
+          <div class="carousel-slide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNDAwIDUwMCI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNEOEEwQjAiLz4KICA8dGV4dCB4PSIyMDAiIHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZpbGw9IiM1QzFGMkEiPktpdCBhdXRvLXRlc3Q8L3RleHQ+CiAgPHRleHQgeD0iMjAwIiB5PSIxMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZmlsbD0id2hpdGUiPsOgIGRvbWljaWxlPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+dHUgbWVzdXJlcyBsZXMgc2lnbmVzIHByw6ljb2NlczwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIyMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+ZCdpbmNvbmZvcnQgdmFnaW5hbCBwb3VyIDo8L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0ibm9ybWFsIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+PC90ZXh0Pgo8dGV4dCB4PSIyMDAiIHk9IjI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPuKckyAgU2F2b2lyIHF1YW5kIGNvbnN1bHRlcjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj7inJMgIFNhdm9pciBxdWFuZCBhZ2lyPC90ZXh0Pgo8dGV4dCB4PSIyMDAiIHk9IjM1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPuKckyAgQ29tcHJlbmRyZSBsYSBjYXVzZSBwcm9iYWJsZTwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSIzODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZmlsbD0iIzVDMUYyQSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSI0MDciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNUMxRjJBIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+8J+MuCAgUsOpc3VsdGF0cyBjbGFpcnMg4oCUIGVuIDEwIG1pbjwvdGV4dD4KPHRleHQgeD0iMjAwIiB5PSI0MzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZpbGw9IiM1QzFGMkEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj5kZXB1aXMgY2hleiB0b2kgYXZlYyB0b24gYXBwbGljYXRpb248L3RleHQ+CgogIDx0ZXh0IHg9IjIwMCIgeT0iNDkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iNCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmaWxsPSIjN2EzYTQwIj5TQU5URUxMRTwvdGV4dD4KPC9zdmc+" alt="Slide 4 — Kit auto-test à domicile"/></div>
+        </div>
+        <button class="carousel-btn prev" onclick="changeSlide(-1)">‹</button>
+        <button class="carousel-btn next" onclick="changeSlide(1)">›</button>
+      </div>
+      <div class="carousel-dots" id="carousel-dots">
+        <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+        <div class="carousel-dot" onclick="goToSlide(1)"></div>
+        <div class="carousel-dot" onclick="goToSlide(2)"></div>
+        <div class="carousel-dot" onclick="goToSlide(3)"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-title">Campagne Santelle — Flore vaginale</div>
+        <div class="modal-sub">Carrousel Instagram éducatif · Copywriting & Design Canva · Santé féminine</div>
+        <div class="modal-counter" id="modal-counter">1 / 4</div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Traveljuice -->
+    <div class="proj-card c5 reveal" onclick="openModalTJ()" style="cursor:none;">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#1a3a2a,#2d5a3d); position:relative; overflow:hidden;">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+          <div style="font-size:3rem">✈️</div>
+          <div style="font-family:'Playfair Display',serif;font-style:italic;color:white;font-size:1.1rem;">Traveljuice</div>
+          <div style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);">× Aéroports Voyages</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <span style="background:rgba(255,255,255,.15);color:white;padding:3px 10px;font-size:.58rem;border-radius:2px;">Réels</span>
+            <span style="background:rgba(255,255,255,.15);color:white;padding:3px 10px;font-size:.58rem;border-radius:2px;">Social Media</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-overlay"><span>Voir les Réels ↗</span></div>
+      <div class="proj-body">
+        <div class="proj-tag">Marketing Digital · Alternance · Aéroports Voyages</div>
+        <div class="proj-title">Réels & Stratégie — Traveljuice</div>
+        <div class="proj-desc">Création de Réels Instagram pour la marque Aéroports Voyages au sein de Traveljuice : Colombie, Îles Baléares, Aurores Boréales.</div>
+        <div class="proj-chips">
+          <span class="proj-chip">Réels Instagram</span>
+          <span class="proj-chip">Montage vidéo</span>
+          <span class="proj-chip">Community Mgmt</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- MODAL TRAVELJUICE RÉELS -->
+  <div class="modal-overlay" id="tj-modal" onclick="if(event.target===this)closeModalTJ()">
+    <div class="modal-box" style="width:min(560px,94vw);">
+      <button class="modal-close" onclick="closeModalTJ()">✕</button>
+      <div style="background:#1a3a2a;padding:20px 24px 16px;">
+        <div style="font-family:'Playfair Display',serif;font-style:italic;color:white;font-size:1.1rem;margin-bottom:2px;">Traveljuice × Aéroports Voyages</div>
+        <div style="font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);">Réels Instagram · Contenu voyage</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--warm-white);display:flex;flex-direction:column;gap:14px;">
+
+        <!-- Colombie -->
+        <div class="reel-item">
+          <div class="reel-dest-badge" style="background:linear-gradient(135deg,#c8a00a,#f0c830);">🇨🇴 Colombie — Amérique du Sud</div>
+          <div class="reel-video-wrap">
+            <div class="reel-play-btn" onclick="openGDrive('https://drive.google.com/file/d/13Yhg3-pKDCxlerODM-qih7KAqgC5wRyA/view')">
+              <span class="play-icon">▶</span>
+              <span class="play-label">Ouvrir le Réel Colombie</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baléares -->
+        <div class="reel-item">
+          <div class="reel-dest-badge" style="background:linear-gradient(135deg,#1a6a9a,#4ab0e8);">🏖️ Îles Baléares — Espagne</div>
+          <div class="reel-video-wrap">
+            <div class="reel-play-btn" onclick="openGDrive('https://drive.google.com/file/d/1o7arYkTHIOieTDimVvkkc0maJth-f5Eg/view')">
+              <span class="play-icon">▶</span>
+              <span class="play-label">Ouvrir le Réel Baléares</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aurores -->
+        <div class="reel-item">
+          <div class="reel-dest-badge" style="background:linear-gradient(135deg,#1a0a4a,#5a2a9a);">🌌 Aurores Boréales — Scandinavie</div>
+          <div class="reel-video-wrap">
+            <div class="reel-play-btn" onclick="openGDrive('https://drive.google.com/file/d/1Yt3Ffc8oxlVrLeHQ4ZkGTXPw_vY9GgLE/view')">
+              <span class="play-icon">▶</span>
+              <span class="play-label">Ouvrir le Réel Aurores Boréales</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="modal-title">Réels Aéroports Voyages</div>
+        <div class="modal-sub">Montage & création de contenus vidéo · Marque Aéroports Voyages · Traveljuice</div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Traductions & Doublage -->
+    <div class="proj-card c4 reveal" onclick="openModalVO()" style="cursor:none;">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#fff8f0,#fde8c8); position:relative; overflow:hidden;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CiAgPHRleHQgeD0iMjAwIiB5PSI4MCIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjMzMzIj7wn4er8J+HtyBBdSByZXN0YXVyYW50PC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMTIwIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiMzMzMiPvCfh6rwn4e4IEVuIGVsIHJlc3RhdXJhbnRlPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMjUwIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn42977iPPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMzQwIiBmb250LXNpemU9IjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjQzQ3MDgwIj5ESUxFIENMQTwvdGV4dD4KICA8dGV4dCB4PSIyMDAiIHk9IjM3MCIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjOUE3QTgwIiBsZXR0ZXItc3BhY2luZz0iMiI+RlIgwrcgRU4gwrcgRVM8L3RleHQ+Cjwvc3ZnPg==" alt="Dile Cla" style="width:100%;height:100%;object-fit:cover;"/>
+        <div class="proj-overlay"><span>Voir le projet ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Traduction · Doublage · FR · EN · ES</div>
+        <div class="proj-title">Traductions & Voix Off — Dile Cla</div>
+        <div class="proj-desc">Traductions FR/EN/ES, scripts audio et voix off pour contenus pédagogiques et marketing multilingues.</div>
+        <div class="proj-chips">
+          <span class="proj-chip">Voix Off</span>
+          <span class="proj-chip">Traduction</span>
+          <span class="proj-chip">Pédagogie</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- MODAL VOIX OFF -->
+  <div class="modal-overlay" id="vo-modal" onclick="if(event.target===this)closeModalVO()">
+    <div class="modal-box" style="width:min(520px,94vw);">
+      <button class="modal-close" onclick="closeModalVO()">✕</button>
+      <div style="background:linear-gradient(135deg,#f7ede2,#fde8c8);padding:20px 24px 0;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CiAgPHRleHQgeD0iMjAwIiB5PSI4MCIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjMzMzIj7wn4er8J+HtyBBdSByZXN0YXVyYW50PC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMTIwIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiMzMzMiPvCfh6rwn4e4IEVuIGVsIHJlc3RhdXJhbnRlPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMjUwIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn42977iPPC90ZXh0PgogIDx0ZXh0IHg9IjIwMCIgeT0iMzQwIiBmb250LXNpemU9IjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjQzQ3MDgwIj5ESUxFIENMQTwvdGV4dD4KICA8dGV4dCB4PSIyMDAiIHk9IjM3MCIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjOUE3QTgwIiBsZXR0ZXItc3BhY2luZz0iMiI+RlIgwrcgRU4gwrcgRVM8L3RleHQ+Cjwvc3ZnPg==" alt="Dile Cla" style="width:100%;max-height:260px;object-fit:contain;display:block;"/>
+      </div>
+      <div style="padding:24px;background:var(--warm-white);">
+        <div style="font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:8px;">Voix Off · Audio</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--bordeaux);margin-bottom:16px;">Écouter la voix off — Dile Cla</div>
+
+        <!-- Audio player -->
+        <div style="margin-bottom:12px;">
+          <a href="https://drive.google.com/file/d/14kO31RExmp_59xhTPl4T_yoNXmsDY04y/view" target="_blank"
+            style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--bordeaux);color:white;text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:background .2s;">
+            🎧 Écouter la voix off sur Google Drive
+          </a>
+        </div>
+        <div style="background:var(--rose-pale);border-radius:4px;padding:18px 20px;display:flex;align-items:center;gap:16px;">
+          <button onclick="toggleAudio()" id="audio-play-btn" style="width:44px;height:44px;border-radius:50%;background:var(--bordeaux);border:none;color:white;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;">▶</button>
+          <div style="flex:1;">
+            <div style="font-size:.75rem;color:var(--bordeaux);font-weight:500;margin-bottom:6px;">Voix off · Traduction FR/ES</div>
+            <div style="height:3px;background:var(--rose-pale);border-radius:99px;overflow:hidden;border:1px solid var(--rose);">
+              <div id="audio-progress" style="height:100%;background:var(--rose-dark);width:0%;transition:width .3s;"></div>
+            </div>
+            <div style="font-size:.65rem;color:var(--muted);margin-top:4px;" id="audio-time">0:00</div>
+          </div>
+        </div>
+        <audio id="vo-audio" src="https://drive.google.com/uc?export=download&id=14kO31RExmp_59xhTPl4T_yoNXmsDY04y" crossorigin="anonymous" preload="none"></audio>
+
+        <div style="margin-top:16px;font-size:.8rem;color:var(--muted);line-height:1.6;">
+          Traductions et doublages audio en <strong style="color:var(--bordeaux);">français, anglais et espagnol</strong> pour contenus pédagogiques, scripts marketing et supports de formation.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-title">Traductions & Voix Off</div>
+        <div class="modal-sub">Dile Cla · FR · EN · ES · Upwork · Voilà · Alternativas</div>
+      </div>
+    </div>
+  </div>
+
+    <!-- IA & Automatisation -->
+    <div class="proj-card c4 reveal" onclick="openModalIA()" style="cursor:none;">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#1a0a2e,#3a1a5a); position:relative; overflow:hidden;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNzAwIDMwMCI+CiAgICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMGEzYSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzNhMWE3YSIvPgogICAgICA8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiIHJ4PSI0Ii8+CiAgICAgIDx0ZXh0IHg9IjM1MCIgeT0iMTAwIiBmb250LXNpemU9IjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6SWPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNTAiIHk9IjE1NSIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCI+VmVpbGxlIFlvdVR1YmUgKyBSw6lzdW3DqSBhdXRvbWF0aXF1ZTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzUwIiB5PSIxOTAiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC43KSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Zb3VUdWJlIOKGkiBBcGlmeSDihpIgQ2hhdEdQVCBzb3VzLXRpdHJlcyDihpIgQ2hhdEdQVCByw6lzdW3DqSDihpIgRW1haWw8L3RleHQ+CiAgICA8L3N2Zz4=" alt="Workflow Make" style="width:100%;height:100%;object-fit:cover;opacity:.7;"/>
+        <div style="position:absolute;bottom:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,.15);color:white;padding:3px 10px;font-size:.58rem;border-radius:2px;">Make</span>
+          <span style="background:rgba(255,255,255,.15);color:white;padding:3px 10px;font-size:.58rem;border-radius:2px;">ChatGPT</span>
+          <span style="background:rgba(255,255,255,.15);color:white;padding:3px 10px;font-size:.58rem;border-radius:2px;">n8n</span>
+        </div>
+        <div class="proj-overlay"><span>Voir les workflows ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">IA · Automatisation · Make · n8n</div>
+        <div class="proj-title">Projets IA & Automatisation</div>
+        <div class="proj-desc">Workflows IA (Make, ChatGPT, n8n) : veille automatisée, intégrations Gmail/Notion, résumés YouTube.</div>
+        <div class="proj-chips">
+          <span class="proj-chip">Make</span>
+          <span class="proj-chip">ChatGPT</span>
+          <span class="proj-chip">Automatisation</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- MODAL IA WORKFLOWS -->
+  <div class="modal-overlay" id="ia-modal" onclick="if(event.target===this)closeModalIA()">
+    <div class="modal-box" style="width:min(700px,96vw);">
+      <button class="modal-close" onclick="closeModalIA()">✕</button>
+      <div style="background:linear-gradient(135deg,#1a0a2e,#3a1a5a);padding:20px 24px 16px;">
+        <div style="font-family:'Playfair Display',serif;font-style:italic;color:white;font-size:1.1rem;margin-bottom:2px;">IA & Automatisation</div>
+        <div style="font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);">Make · ChatGPT · n8n · Workflows</div>
+      </div>
+      <div style="background:var(--warm-white);">
+        <!-- Screenshot 1 -->
+        <div style="padding:20px 24px 0;">
+          <div style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:10px;">Scénarios Make — Vue d'ensemble</div>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NjAiIGhlaWdodD0iMzQwIiB2aWV3Qm94PSIwIDAgNjYwIDM0MCI+CiAgPHJlY3Qgd2lkdGg9IjY2MCIgaGVpZ2h0PSIzNDAiIGZpbGw9IiNmNGY0ZjYiLz4KICA8cmVjdCB3aWR0aD0iNTYiIGhlaWdodD0iMzQwIiBmaWxsPSIjN2MzYWVkIi8+CiAgPHRleHQgeD0iMjgiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC42KSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Pcmc8L3RleHQ+CiAgPHJlY3QgeD0iMTQiIHk9IjI4IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHJ4PSI2IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTUpIi8+CiAgPHRleHQgeD0iMjgiIHk9IjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSI+4qyhPC90ZXh0PgogIDx0ZXh0IHg9IjI4IiB5PSI5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI3IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuOSkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+U2NlbmFyaW9zPC90ZXh0PgogIDxyZWN0IHg9IjE0IiB5PSI5NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjMpIi8+CiAgPHRleHQgeD0iMjgiIHk9IjExNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0id2hpdGUiPuKXiDwvdGV4dD4KICA8cmVjdCB4PSI1NiIgeT0iMCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIzNDAiIGZpbGw9IiNmYWZhZmEiIHN0cm9rZT0iI2VlZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNzYiIHk9IjQ0IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMjIyIj5TY2VuYXJpb3M8L3RleHQ+CiAgPHJlY3QgeD0iNjYiIHk9IjU0IiB3aWR0aD0iMTU1IiBoZWlnaHQ9IjI4IiByeD0iNSIgZmlsbD0iI2VkZTlmZSIvPgogIDx0ZXh0IHg9IjgwIiB5PSI3MyIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjN2MzYWVkIj5BbGw8L3RleHQ+CiAgPHRleHQgeD0iODAiIHk9IjEwNiIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjODg4Ij5VbmNhdGVnb3JpemVkPC90ZXh0PgogIDx0ZXh0IHg9IjgwIiB5PSIxMzAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzg4OCI+TW9kdWxlIHRvb2xzPC90ZXh0PgogIDxsaW5lIHgxPSI4MCIgeTE9IjE1MiIgeDI9IjIyMiIgeTI9IjE1MiIgc3Ryb2tlPSIjZWVlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSI4MCIgeT0iMTcyIiBmb250LXNpemU9IjExIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiM1NTUiPvCfk4EgIEZvbGRlcnMgKzwvdGV4dD4KICA8cmVjdCB4PSIyMzYiIHk9IjAiIHdpZHRoPSI0MjQiIGhlaWdodD0iNDQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2VlZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGNpcmNsZSBjeD0iMjk1IiBjeT0iMjIiIHI9IjEzIiBmaWxsPSIjZjk3MzE2Ii8+CiAgPHRleHQgeD0iMjk1IiB5PSIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI4IiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPk08L3RleHQ+CiAgPHRleHQgeD0iMzE2IiB5PSIxOCIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzExMSI+TXkgT3JnYW5pemF0aW9uPC90ZXh0PgogIDx0ZXh0IHg9IjMxNiIgeT0iMzQiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzg4OCI+TXkgVGVhbTwvdGV4dD4KICA8cmVjdCB4PSI1NDUiIHk9IjEwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjI2IiByeD0iNSIgZmlsbD0iIzdjM2FlZCIvPgogIDx0ZXh0IHg9IjU5NyIgeT0iMjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPisgQ3JlYXRlIHNjZW5hcmlvPC90ZXh0PgogIDx0ZXh0IHg9IjI1OCIgeT0iNzQiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxMTEiPkFsbCBzY2VuYXJpb3M8L3RleHQ+CiAgPHJlY3QgeD0iMjU4IiB5PSI4NCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2RkZCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMjg0IiB5PSI5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjNTU1Ij7irJwgQWxsPC90ZXh0PgogIDxyZWN0IHg9IjMxOCIgeT0iODQiIHdpZHRoPSIxMDgiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZGRkIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzNzIiIHk9Ijk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiM1NTUiPuKGlSBOYW1lOiBBLVo8L3RleHQ+CiAgPHJlY3QgeD0iMjUyIiB5PSIxMTYiIHdpZHRoPSIzOTQiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZWVlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8Y2lyY2xlIGN4PSIyNzQiIGN5PSIxNDEiIHI9IjEyIiBmaWxsPSIjRUE0MzM1Ii8+CiAgPHRleHQgeD0iMjc0IiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5NPC90ZXh0PgogIDxjaXJjbGUgY3g9IjI5MSIgY3k9IjE0MSIgcj0iMTIiIGZpbGw9IiM0Mjg1RjQiLz4KICA8dGV4dCB4PSIyOTEiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5IiBmaWxsPSJ3aGl0ZSI+4omhPC90ZXh0PgogIDxjaXJjbGUgY3g9IjMwOCIgY3k9IjE0MSIgcj0iMTIiIGZpbGw9IiMxMGEzN2YiLz4KICA8dGV4dCB4PSIzMDgiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0id2hpdGUiPuKcpjwvdGV4dD4KICA8cmVjdCB4PSIzMjIiIHk9IjEzNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iI2VkZTlmZSIvPgogIDx0ZXh0IHg9IjMzMSIgeT0iMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjciIGZpbGw9IiM3YzNhZWQiPisxPC90ZXh0PgogIDx0ZXh0IHg9IjM0OCIgeT0iMTM1IiBmb250LXNpemU9IjEwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTExIj5JbnRlZ3JhdGlvbiBHbWFpbCwgR29vZ2xlIERvY3MsIE9wZW5BSSAoQ2hhdEdQVCwgU29yYSwgREFMTC1FLCBXaGlzcGVyKTwvdGV4dD4KICA8dGV4dCB4PSIzNDgiIHk9IjE1NSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiNhYWEiPuKKmSAwICDih4QgMCAg8J+RpCBDbGFyaXNzZSAg8J+ThSAyIGphbnYuIDIwMjY8L3RleHQ+CiAgPHJlY3QgeD0iMjUyIiB5PSIxNzQiIHdpZHRoPSIzOTQiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZWVlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8Y2lyY2xlIGN4PSIyNzQiIGN5PSIxOTkiIHI9IjEyIiBmaWxsPSIjMWExYTFhIi8+CiAgPHRleHQgeD0iMjc0IiB5PSIyMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNyIgZmlsbD0id2hpdGUiPnRhbGx5PC90ZXh0PgogIDxjaXJjbGUgY3g9IjI5MSIgY3k9IjE5OSIgcj0iMTIiIGZpbGw9IiM4ODgiLz4KICA8dGV4dCB4PSIzNDgiIHk9IjE5MyIgZm9udC1zaXplPSIxMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzExMSI+TWVzc2FnZSBkdSBmb3JtdWxhaXJlICZndDsgaU9TICZndDsgTm90aW9uPC90ZXh0PgogIDx0ZXh0IHg9IjM0OCIgeT0iMjEzIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2FhYSI+4oqZIDAgIOKHhCAwICDwn5GkIENsYXJpc3NlICDwn5OFIDI5IGTDqWMuIDIwMjU8L3RleHQ+CiAgPHJlY3QgeD0iMjUyIiB5PSIyMzIiIHdpZHRoPSIzOTQiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZWVlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8Y2lyY2xlIGN4PSIyNzQiIGN5PSIyNTciIHI9IjEyIiBmaWxsPSIjMzRhODUzIi8+CiAgPGNpcmNsZSBjeD0iMjkxIiBjeT0iMjU3IiByPSIxMiIgZmlsbD0iI2ZmNjkwMCIvPgogIDxjaXJjbGUgY3g9IjMwOCIgY3k9IjI1NyIgcj0iMTIiIGZpbGw9IiMxMGEzN2YiLz4KICA8cmVjdCB4PSIzMjIiIHk9IjI1MSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iI2VkZTlmZSIvPgogIDx0ZXh0IHg9IjMzMSIgeT0iMjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjciIGZpbGw9IiM3YzNhZWQiPisxPC90ZXh0PgogIDx0ZXh0IHg9IjM0OCIgeT0iMjUxIiBmb250LXNpemU9IjEwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTExIj5bVEVNUExBVEVdIFZlaWxsZSBSU1MgKyBSw6lzdW3DqTwvdGV4dD4KICA8dGV4dCB4PSIzNDgiIHk9IjI3MSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiNhYWEiPuKKmSAwICDih4QgMCAg8J+RpCBDbGFyaXNzZSAg8J+ThSA5IGphbnYuIDIwMjY8L3RleHQ+CiAgPHJlY3QgeD0iMjUyIiB5PSIyOTAiIHdpZHRoPSIzOTQiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZWVlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8Y2lyY2xlIGN4PSIyNzQiIGN5PSIzMTUiIHI9IjEyIiBmaWxsPSIjMWExYTFhIi8+CiAgPHRleHQgeD0iMjc0IiB5PSIzMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0id2hpdGUiPuKWtjwvdGV4dD4KICA8Y2lyY2xlIGN4PSIyOTEiIGN5PSIzMTUiIHI9IjEyIiBmaWxsPSIjMWEzYTdhIi8+CiAgPHRleHQgeD0iMjkxIiB5PSIzMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IndoaXRlIj7ilrI8L3RleHQ+CiAgPGNpcmNsZSBjeD0iMzA4IiBjeT0iMzE1IiByPSIxMiIgZmlsbD0iIzlhNmFjZCIvPgogIDx0ZXh0IHg9IjMwOCIgeT0iMzE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwIiBmaWxsPSJ3aGl0ZSI+4pqZPC90ZXh0PgogIDxyZWN0IHg9IjMyMiIgeT0iMzA5IiB3aWR0aD0iMTgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjZWRlOWZlIi8+CiAgPHRleHQgeD0iMzMxIiB5PSIzMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzdjM2FlZCI+KzQ8L3RleHQ+CiAgPHRleHQgeD0iMzQ4IiB5PSIzMDkiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxMTEiPltURU1QTEFURV0gVmVpbGxlIHN1ciBZb3VUdWJlICsgcsOpc3Vtw6k8L3RleHQ+CiAgPHRleHQgeD0iMzQ4IiB5PSIzMjkiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjYWFhIj7iipkgMCAg4oeEIDAgIPCfkaQgQ2xhcmlzc2UgIPCfk4UgOSBqYW52LiAyMDI2PC90ZXh0Pgo8L3N2Zz4=" alt="Scénarios Make" style="width:100%;border-radius:4px;border:1px solid var(--rose-pale);display:block;"/>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:8px;line-height:1.5;">
+            Intégrations : <strong style="color:var(--bordeaux);">Gmail · Google Docs · OpenAI · Tally · iOS · Notion · RSS · YouTube</strong>
+          </div>
+        </div>
+        <!-- Screenshot 2 -->
+        <div style="padding:20px 24px;">
+          <div style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:10px;">Workflow — Veille YouTube + Résumé automatique</div>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2ODAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjgwIDMwMCI+CiAgPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmOGY4ZmEiLz4KICA8dGV4dCB4PSIzMCIgeT0iMzAiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzdjM2FlZCI+4oaQIDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMzAiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxMTEiPltURU1QTEFURV0gVmVpbGxlIHN1ciBZb3VUdWJlICsgcsOpc3Vtw6k8L3RleHQ+CiAgPHRleHQgeD0iMzAiIHk9IjU2IiBmb250LXNpemU9IjExIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjN2MzYWVkIj5ESUFHUkFNPC90ZXh0PgogIDx0ZXh0IHg9IjEwOCIgeT0iNTYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iI2JiYiI+SElTVE9SWTwvdGV4dD4KICA8dGV4dCB4PSIxNzYiIHk9IjU2IiBmb250LXNpemU9IjExIiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiNiYmIiPklOQ09NUExFVEUgRVhFQ1VUSU9OUzwvdGV4dD4KICA8bGluZSB4MT0iMzAiIHkxPSI2MiIgeDI9Ijk2IiB5Mj0iNjIiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMzAiIHkxPSI2MyIgeDI9IjY4MCIgeTI9IjYzIiBzdHJva2U9IiNlOGU4ZTgiIHN0cm9rZS13aWR0aD0iMSIvPgogIDxyZWN0IHg9IjI4IiB5PSIxNjgiIHdpZHRoPSI2MzAiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iI2UwZTBlOCIvPgogIDxjaXJjbGUgY3g9IjY4IiBjeT0iMjEyIiByPSIyOCIgZmlsbD0iIzFhMWExYSIvPgogIDx0ZXh0IHg9IjY4IiB5PSIyMDciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj7ilrY8L3RleHQ+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSIyMjgiIHI9IjEwIiBmaWxsPSIjNTU1Ii8+CiAgPHRleHQgeD0iNjgiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiM1NTUiPllvdVR1YmU8L3RleHQ+CiAgPGNpcmNsZSBjeD0iMTA4IiBjeT0iMjEyIiByPSI0IiBmaWxsPSIjYzhjOGM4Ii8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iMjEyIiByPSI0IiBmaWxsPSIjYzhjOGM4Ii8+CiAgPGNpcmNsZSBjeD0iMTUyIiBjeT0iMjEyIiByPSIyNiIgZmlsbD0iIzFhM2E3YSIvPgogIDx0ZXh0IHg9IjE1MiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSJ3aGl0ZSI+4payPC90ZXh0PgogIDx0ZXh0IHg9IjE1MiIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzU1NSI+QXBpZnk8L3RleHQ+CiAgPGNpcmNsZSBjeD0iMTg4IiBjeT0iMjEyIiByPSI0IiBmaWxsPSIjYzhjOGM4Ii8+PGNpcmNsZSBjeD0iMTk4IiBjeT0iMjEyIiByPSI0IiBmaWxsPSIjYzhjOGM4Ii8+CiAgPGNpcmNsZSBjeD0iMjMyIiBjeT0iMjEyIiByPSIyNiIgZmlsbD0iIzlhNmFjZCIvPgogIDx0ZXh0IHg9IjIzMiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSI+4pqZPC90ZXh0PgogIDx0ZXh0IHg9IjIzMiIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzU1NSI+RMOpbGFpIDEwczwvdGV4dD4KICA8Y2lyY2xlIGN4PSIyNjgiIGN5PSIyMTIiIHI9IjQiIGZpbGw9IiNjOGM4YzgiLz48Y2lyY2xlIGN4PSIyNzgiIGN5PSIyMTIiIHI9IjQiIGZpbGw9IiNjOGM4YzgiLz4KICA8Y2lyY2xlIGN4PSIzMTIiIGN5PSIyMTIiIHI9IjI2IiBmaWxsPSIjMWEzYTdhIi8+CiAgPHRleHQgeD0iMzEyIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIj7ilrI8L3RleHQ+CiAgPHRleHQgeD0iMzEyIiB5PSIyNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjNTU1Ij5BcGlmeTwvdGV4dD4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIyMTIiIHI9IjQiIGZpbGw9IiNjOGM4YzgiLz48Y2lyY2xlIGN4PSIzNTgiIGN5PSIyMTIiIHI9IjQiIGZpbGw9IiNjOGM4YzgiLz4KICA8Y2lyY2xlIGN4PSIzOTIiIGN5PSIyMTIiIHI9IjI2IiBmaWxsPSIjMTBhMzdmIi8+CiAgPHRleHQgeD0iMzkyIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj7inKY8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIyNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjNTU1Ij5DaGF0R1BUIChzb3VzLXRpdHJlcyk8L3RleHQ+CiAgPGNpcmNsZSBjeD0iNDI4IiBjeT0iMjEyIiByPSI0IiBmaWxsPSIjYzhjOGM4Ii8+PGNpcmNsZSBjeD0iNDM4IiBjeT0iMjEyIiByPSI0IiBmaWxsPSIjYzhjOGM4Ii8+CiAgPGNpcmNsZSBjeD0iNDcyIiBjeT0iMjEyIiByPSIyNiIgZmlsbD0iIzEwYTM3ZiIvPgogIDx0ZXh0IHg9IjQ3MiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSI+4pymPC90ZXh0PgogIDx0ZXh0IHg9IjQ3MiIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjciIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzU1NSI+Q2hhdEdQVCAocsOpc3Vtw6kpPC90ZXh0PgogIDxjaXJjbGUgY3g9IjUwOCIgY3k9IjIxMiIgcj0iNCIgZmlsbD0iI2M4YzhjOCIvPjxjaXJjbGUgY3g9IjUxOCIgY3k9IjIxMiIgcj0iNCIgZmlsbD0iI2M4YzhjOCIvPgogIDxjaXJjbGUgY3g9IjU1MCIgY3k9IjIxMiIgcj0iMjIiIGZpbGw9IiNiMDkwZDgiIG9wYWNpdHk9IjAuNiIvPgogIDx0ZXh0IHg9IjU1MCIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ3aGl0ZSI+4pqZPC90ZXh0PgogIDx0ZXh0IHg9IjU1MCIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzU1NSI+VG9vbHM8L3RleHQ+CiAgPGxpbmUgeDE9IjU3MiIgeTE9IjIxMiIgeDI9IjU5NiIgeTI9IjIxMiIgc3Ryb2tlPSIjY2NjIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMyIvPgogIDxjaXJjbGUgY3g9IjYyMCIgY3k9IjIxMiIgcj0iMjIiIGZpbGw9IiNlMDQwNjAiIG9wYWNpdHk9IjAuNiIvPgogIDx0ZXh0IHg9IjYyMCIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSJ3aGl0ZSI+4pyJPC90ZXh0PgogIDx0ZXh0IHg9IjYxMiIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjciIGZvbnQtZmFtaWx5PSJBcmlhbCIgZmlsbD0iIzU1NSI+RW52b2kgZW1haWw8L3RleHQ+Cjwvc3ZnPg==" alt="Workflow Make YouTube" style="width:100%;border-radius:4px;border:1px solid var(--rose-pale);display:block;"/>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:8px;line-height:1.5;">
+            Pipeline : <strong style="color:var(--bordeaux);">YouTube → Apify → ChatGPT (sous-titres) → ChatGPT (résumé) → Envoi email automatique</strong>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-title">Projets IA & Automatisation</div>
+        <div class="modal-sub">Make · ChatGPT · n8n · Veille automatisée · Intégrations marketing</div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+<!-- VOYAGE -->
+<section id="voyage" style="padding:80px 64px;">
+
+
+  <div class="voyage-note reveal">
+    "Voyager, c'est ma façon de comprendre les cultures — et de créer du contenu qui résonne vraiment avec les audiences internationales."
+    <span>— Clarisse Czainski</span>
+  </div>
+</section>
+
+<!-- LANGUES STRIP -->
+<div class="langs-strip reveal">
+  <div class="lang-item">
+    <div class="lang-flag-big">🇫🇷</div>
+    <div class="lang-n">Français</div>
+    <div class="lang-l">Natif · C2</div>
+  </div>
+  <div class="lang-item">
+    <div class="lang-flag-big">🇬🇧</div>
+    <div class="lang-n">Anglais</div>
+    <div class="lang-l">Courant · C1</div>
+  </div>
+  <div class="lang-item">
+    <div class="lang-flag-big">🇪🇸</div>
+    <div class="lang-n">Espagnol</div>
+    <div class="lang-l">Courant · C1</div>
+  </div>
+  <div class="lang-item">
+    <div class="lang-flag-big">🇮🇹</div>
+    <div class="lang-n">Italien</div>
+    <div class="lang-l">Notions · A2</div>
+  </div>
+</div>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-label">Expériences & Compétences</div>
+      <h2>Mon <em>parcours</em></h2>
+    </div>
+  </div>
+
+  <div class="parcours-cols">
+    <!-- Timeline -->
+    <div class="tl">
+      <div class="tl-head">Expérience professionnelle</div>
+      <div class="tl-line"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2025 →</div>
+        <div>
+          <div class="tl-role">Assistante Marketing Digital</div>
+          <div class="tl-company">Traveljuice · Sophia Antipolis (Alternance)</div>
+          <div class="tl-text">Gestion des réseaux sociaux, stratégie marketing digitale, benchmarking & analyses comparatives, rédaction de posts et articles.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">06–09/2025</div>
+        <div>
+          <div class="tl-role">Réceptionniste</div>
+          <div class="tl-company">Le Clos des Roses · Fréjus</div>
+          <div class="tl-text">Accueil clientèle francophone & internationale, gestion des réservations, coordination inter-services.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2024–2025</div>
+        <div>
+          <div class="tl-role">Freelancer · Auto-entrepreneuse</div>
+          <div class="tl-company">Upwork · Voilà · Alternativas</div>
+          <div class="tl-text">Doublage audio-script, gestion réseaux sociaux, traductions FR/EN/ES, marketing restaurant (Google ADS, analytics), formation FLE en entreprise.</div>
+        </div>
+      </div>
+
+      <div class="tl-head" style="margin-top:48px">Formations</div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2025</div>
+        <div>
+          <div class="tl-role">Executive MBA Marketing, Digital Business & IA</div>
+          <div class="tl-company">ISCOD · 4j entreprise / 1j formation</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2025</div>
+        <div>
+          <div class="tl-role">SEO / SEM — Stratégies Google</div>
+          <div class="tl-company">Domestika · Juan González Villa</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2021–2023</div>
+        <div>
+          <div class="tl-role">Master Sciences de l'Éducation, FLE & Ingénierie</div>
+          <div class="tl-company">Université de Montpellier (EIFFALE)</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2016–2019</div>
+        <div>
+          <div class="tl-role">Licence LLCER Espagnol</div>
+          <div class="tl-company">Université d'Artois · Arras</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div>
+      <div class="sk-head">Compétences</div>
+
+      <div class="sk-group">
+        <div class="sk-group-name">Digital & Social Media</div>
+        <div class="sk-item" style="--w:92%"><span class="sk-name">Gestion réseaux sociaux</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:88%"><span class="sk-name">Stratégie de contenu</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:85%"><span class="sk-name">Copywriting</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:80%"><span class="sk-name">SEO / SEM</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+      </div>
+
+      <div class="sk-group">
+        <div class="sk-group-name">Marketing & Analytics</div>
+        <div class="sk-item" style="--w:85%"><span class="sk-name">Google ADS</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:82%"><span class="sk-name">Google Analytics</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:78%"><span class="sk-name">Email Marketing</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+      </div>
+
+      <div class="sk-group">
+        <div class="sk-group-name">IA & Création</div>
+        <div class="sk-item" style="--w:90%"><span class="sk-name">ChatGPT / IA générative</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:80%"><span class="sk-name">n8n (automatisation)</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+        <div class="sk-item" style="--w:95%"><span class="sk-name">Canva</span><div class="sk-bar"><div class="sk-fill"></div></div></div>
+      </div>
+
+      <div class="sk-head" style="margin-top:32px">Outils maîtrisés</div>
+      <div class="tools-row">
+        <span class="tool-badge">Canva</span>
+        <span class="tool-badge">Adobe PS</span>
+        <span class="tool-badge">ChatGPT</span>
+        <span class="tool-badge">n8n</span>
+        <span class="tool-badge">Google ADS</span>
+        <span class="tool-badge">Analytics</span>
+        <span class="tool-badge">CapCut</span>
+        <span class="tool-badge">Notion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <div class="sec-label" style="margin-bottom:16px">Travaillons ensemble</div>
+    <h2 style="margin-bottom:32px">Démarrons un<br><em>projet</em></h2>
+    <a href="mailto:czainskiclarisse@gmail.com" class="contact-email">czainskiclarisse@gmail.com</a>
+    <a href="tel:+33634090680" class="contact-phone">+33 6 34 09 06 80</a>
+    <div class="contact-location">📍 Nice, France · Permis B</div>
+    <div class="avail-badge">
+      <span class="avail-dot"></span>
+      Disponible · Alternance & Freelance
+    </div>
+    <div class="socials">
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">Upwork</a>
+      <a href="#">Malt</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-copy">© 2026 Clarisse Czainski — Marketing Digital & IA</div>
+  <a href="#home" class="ft-top">↑ Haut de page</a>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // TRAVELJUICE MODAL
+  function openModalTJ() { document.getElementById('tj-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModalTJ() { document.getElementById('tj-modal').classList.remove('open'); document.body.style.overflow=''; }
+  function openGDrive(url) { window.open(url, '_blank'); }
+
+  // VOIX OFF MODAL
+  function openModalVO() { document.getElementById('vo-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModalVO() {
+    document.getElementById('vo-modal').classList.remove('open');
+    document.body.style.overflow='';
+    const a = document.getElementById('vo-audio');
+    a.pause(); a.currentTime=0;
+    document.getElementById('audio-play-btn').textContent='▶';
+    document.getElementById('audio-progress').style.width='0%';
+  }
+  function toggleAudio() {
+    const a = document.getElementById('vo-audio');
+    const btn = document.getElementById('audio-play-btn');
+    if (a.paused) { a.play(); btn.textContent='⏸'; }
+    else { a.pause(); btn.textContent='▶'; }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const a = document.getElementById('vo-audio');
+    if (a) {
+      a.addEventListener('timeupdate', () => {
+        if (!a.duration) return;
+        document.getElementById('audio-progress').style.width = (a.currentTime/a.duration*100)+'%';
+        const m=Math.floor(a.currentTime/60), s=Math.floor(a.currentTime%60);
+        document.getElementById('audio-time').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+      });
+      a.addEventListener('ended', () => {
+        document.getElementById('audio-play-btn').textContent='▶';
+        document.getElementById('audio-progress').style.width='0%';
+      });
+    }
+  });
+
+  // IA MODAL
+  function openModalIA() { document.getElementById('ia-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModalIA() { document.getElementById('ia-modal').classList.remove('open'); document.body.style.overflow=''; }
+
+  // ESC key closes all modals
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModalTJ(); closeModalVO(); closeModalIA();
+      closeModal();
+    }
+  });
+
+
+  let currentSlide = 0;
+  const totalSlides = 4;
+
+  function openModal() {
+    document.getElementById('santelle-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    goToSlide(0);
+  }
+  function closeModal() {
+    document.getElementById('santelle-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleModalClick(e) {
+    if (e.target === document.getElementById('santelle-modal')) closeModal();
+  }
+  function goToSlide(n) {
+    currentSlide = n;
+    document.getElementById('carousel-track').style.transform = `translateX(-${n * 100}%)`;
+    document.querySelectorAll('.carousel-dot').forEach((d,i) => d.classList.toggle('active', i===n));
+    document.getElementById('modal-counter').textContent = `${n+1} / ${totalSlides}`;
+  }
+  function changeSlide(dir) {
+    goToSlide((currentSlide + dir + totalSlides) % totalSlides);
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('santelle-modal').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'Escape') closeModal();
+  });
+
+
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cur.style.transform=`translate(${mx-5}px,${my-5}px)`;
+  });
+  (function loop(){
+    rx+=(mx-rx)*.1; ry+=(my-ry)*.1;
+    ring.style.transform=`translate(${rx-19}px,${ry-19}px)`;
+    requestAnimationFrame(loop);
+  })();
+
+  // SCROLL REVEAL
+  const ioReveal = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .tl-item, .sk-item').forEach(el => ioReveal.observe(el));
+
+</script>
+</body>
+</html>
